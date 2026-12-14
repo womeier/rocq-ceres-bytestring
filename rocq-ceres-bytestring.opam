@@ -9,8 +9,10 @@ homepage: "https://github.com/peregrine-project/rocq-ceres-bytestring"
 bug-reports:
   "https://github.com/peregrine-project/rocq-ceres-bytestring/issues"
 depends: [
-  "dune" {>= "2.8"}
-  "coq" {>= "9.0~"}
+  "dune" {>= "3.21"}
+  "rocq-core" {>= "9.0~"}
+  "rocq-stdlib"
+  "rocq-equations"
   "rocq-metarocq-utils" {>= "1.4~"}
   "odoc" {with-doc}
 ]

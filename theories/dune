@@ -1,4 +1,5 @@
-(coq.theory
+(rocq.theory
   (name CeresBS)
+  (theories Stdlib Equations MetaRocq.Utils)
   (package rocq-ceres-bytestring)
   (synopsis "Library for serialization to S-expressions"))

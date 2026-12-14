@@ -1,13 +1,13 @@
 {
   lib,
-  mkCoqDerivation,
-  coq,
-  metarocq,
+  mkRocqDerivation,
+  equations,
+  metarocq-utils,
   stdlib,
   version ? null,
 }:
 
-mkCoqDerivation {
+mkRocqDerivation {
 
   pname = "ceres-bs";
   repo = "rocq-ceres-bytestring";
@@ -15,17 +15,17 @@ mkCoqDerivation {
   owner = "peregrine-project";
 
   inherit version;
-  defaultVersion =
-    let
-      case = case: out: { inherit case out; };
-    in
-    with lib.versions;
-    lib.switch coq.version [
-    ] null;
+  defaultVersion = null;
 
-  useDune= true;
+  useDune = true;
 
-  propagatedBuildInputs = [ coq.ocamlPackages.findlib stdlib metarocq ];
+  propagatedBuildInputs = [ stdlib equations metarocq-utils ];
+  doCheck = true;
+  checkPhase = ''
+    runHook preCheck
+    dune build --profile release -j "$NIX_BUILD_CORES" test tutorial
+    runHook postCheck
+  '';
 
   meta = {
     description = "Library for serialization to S-expressions using bytestrings";

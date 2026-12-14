@@ -1,9 +1,10 @@
-(lang dune 2.8)
-(using coq 0.2)
+(lang dune 3.21)
+(using rocq 0.11)
 (name rocq-ceres-bytestring)
 (version dev)
 
 (generate_opam_files true)
+(maintenance_intent)
 
 (source (github peregrine-project/rocq-ceres-bytestring))
 (license MIT)
@@ -13,5 +14,9 @@
 (package
  (name rocq-ceres-bytestring)
  (synopsis "Library for serialization via S-expressions using bytestrings")
- (depends (coq (>= 9.0~)) (rocq-metarocq-utils (>= 1.4~)))
+ (depends
+  (rocq-core (>= 9.0~))
+  rocq-stdlib
+  rocq-equations
+  (rocq-metarocq-utils (>= 1.4~)))
 )
